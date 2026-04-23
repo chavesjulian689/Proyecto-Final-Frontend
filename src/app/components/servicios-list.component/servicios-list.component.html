@@ -1,0 +1,15 @@
+<div class="container mt-4">
+  <h2>Servicios Disponibles</h2>
+  <div class="row mt-3">
+    <div class="col-md-4 mb-3" *ngFor="let s of servicios">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5>{{ s.nombre }}</h5>
+          <p>{{ s.descripcion }}</p>
+          <p><strong>Duración:</strong> {{ s.duracion }} min | <strong>Precio:</strong> ${{ s.precio }}</p>
+          <a [routerLink]="['/reservar', s.id]" class="btn btn-outline-primary">Reservar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

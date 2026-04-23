@@ -1,0 +1,14 @@
+<div class="container mt-4">
+      <h2>Mis Citas</h2>
+      <table class="table mt-3">
+        <thead><tr><th>Servicio</th><th>Profesional</th><th>Fecha</th><th>Hora</th><th>Observación</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let c of citas">
+            <td>{{ c.servicio?.nombre || 'N/A' }}</td>
+            <td>{{ c.profesional?.nombre || 'N/A' }}</td>
+            <td>{{ c.fecha }}</td><td>{{ c.hora }}</td><td>{{ c.observacion }}</td>
+          </tr>
+        </tbody>
+      </table>
+      <p *ngIf="citas.length === 0">No tienes citas registradas.</p>
+    </div>

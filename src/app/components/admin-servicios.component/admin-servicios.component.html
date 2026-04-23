@@ -1,0 +1,19 @@
+<div class="container mt-4">
+      <h2>Administración de Servicios</h2>
+      <form (ngSubmit)="guardar()" class="row g-3 mb-4 border p-3">
+        <div class="col-md-4"><input [(ngModel)]="nuevo.nombre" name="nombre" class="form-control" placeholder="Nombre" required></div>
+        <div class="col-md-4"><input [(ngModel)]="nuevo.descripcion" name="descripcion" class="form-control" placeholder="Descripción" required></div>
+        <div class="col-md-2"><input type="number" [(ngModel)]="nuevo.duracion" name="duracion" class="form-control" placeholder="Min"></div>
+        <div class="col-md-2"><input type="number" [(ngModel)]="nuevo.precio" name="precio" class="form-control" placeholder="Precio"></div>
+        <button type="submit" class="btn btn-primary">Crear</button>
+      </form>
+      <table class="table">
+        <thead><tr><th>ID</th><th>Nombre</th><th>Precio</th><th>Acciones</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let s of servicios">
+            <td>{{ s.id }}</td><td>{{ s.nombre }}</td><td>${{ s.precio }}</td>
+            <td><button class="btn btn-danger btn-sm" (click)="eliminar(s.id!)">Eliminar</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>

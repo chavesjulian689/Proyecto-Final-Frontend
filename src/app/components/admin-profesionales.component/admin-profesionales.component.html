@@ -1,0 +1,27 @@
+<div class="container mt-4">
+  <h2>Administración de Profesionales</h2>
+  <form (ngSubmit)="guardar()" class="row g-3 mb-4 border p-3">
+    <div class="col-md-3"><input [(ngModel)]="nuevo.nombre" name="nombre" class="form-control" placeholder="Nombre" required></div>
+    <div class="col-md-3"><input [(ngModel)]="nuevo.especialidad" name="especialidad" class="form-control" placeholder="Especialidad" required></div>
+    <div class="col-md-3"><input type="email" [(ngModel)]="nuevo.correo" name="correo" class="form-control" placeholder="Correo" required></div>
+    <div class="col-md-3">
+      <select [(ngModel)]="nuevo.estado" name="estado" class="form-control">
+        <option value="ACTIVO">Activo</option><option value="INACTIVO">Inactivo</option>
+      </select>
+    </div>
+    <button type="submit" class="btn btn-primary mt-2">{{ editandoId ? 'Actualizar' : 'Crear' }}</button>
+    <button type="button" class="btn btn-secondary mt-2" (click)="resetForm()" *ngIf="editandoId">Cancelar</button>
+  </form>
+  <table class="table">
+    <thead><tr><th>Nombre</th><th>Especialidad</th><th>Estado</th><th>Acciones</th></tr></thead>
+    <tbody>
+      <tr *ngFor="let p of profesionales">
+        <td>{{ p.nombre }}</td><td>{{ p.especialidad }}</td><td>{{ p.estado }}</td>
+        <td>
+          <button class="btn btn-warning btn-sm me-2" (click)="editar(p)">Editar</button>
+          <button class="btn btn-danger btn-sm" (click)="eliminar(p.id!)">Eliminar</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

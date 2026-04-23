@@ -1,0 +1,12 @@
+<div class="container mt-5 col-md-4">
+  <h2 class="mb-3">Iniciar Sesión</h2>
+  <form (ngSubmit)="iniciarSesion()" class="d-grid gap-3">
+    <input [(ngModel)]="correo" name="correo" type="email" class="form-control" placeholder="Correo electrónico" required>
+    
+    <hr>
+    
+    <input [(ngModel)]="contrasena" name="contrasena" type="password" class="form-control" placeholder="Contraseña" required>
+    
+    <button type="submit" class="btn btn-primary">Ingresar</button>
+  </form>
+</div>

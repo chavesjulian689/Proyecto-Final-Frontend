@@ -1,0 +1,13 @@
+<div class="container mt-4">
+      <h2>Horarios Disponibles</h2>
+      <table class="table mt-3">
+        <thead><tr><th>Profesional</th><th>Fecha</th><th>Hora</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr *ngFor="let h of horarios">
+            <td>{{ h.profesional.nombre }}</td>
+            <td>{{ h.fecha }}</td><td>{{ h.hora }}</td>
+            <td><span class="badge bg-{{ h.disponible === 'DISPONIBLE' ? 'success' : 'secondary' }}">{{ h.disponible }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>

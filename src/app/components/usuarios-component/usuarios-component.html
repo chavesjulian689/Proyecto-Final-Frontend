@@ -1,0 +1,41 @@
+<h1>USUARIOS</h1>
+
+<button type="button" (click)="abrirModalcrear()">Crear usuario</button>
+
+<div *ngIf="estado$ | async as estado">
+
+    <div *ngIf="estado.loading">
+        <p>Cargando Clientes</p>
+    </div>
+
+    <div *ngIf="estado.error">
+        <p>{{estado.error}}</p>
+    </div>
+
+    <div *ngIf="!estado.loading && !estado.error && estado.data.length === 0">
+        <p>No hay clientes para mostrar</p>
+    </div>
+
+    <div *ngIf="!estado.loading && !estado.error && estado.data.length > 0">
+        <div *ngFor="let cliente of estado.data" class="card-cliente">
+            <p><strong>ID:</strong> {{cliente.id}}</p>
+            <p><strong>Nombre:</strong> {{cliente.nombre}}</p>
+            <p><strong>Correo:</strong> {{cliente.correo}}</p>
+            <p><strong>Rol:</strong> {{cliente.rol}}<p>
+        </div>
+    </div>
+
+    <div *ngIf="modalCrearAbierto" class="overlay" (click)="cerrarModalcrear()">
+        <div class="modal" (click)="$event.stopPropagation()">
+
+            <app-usuario-crear 
+            (clienteCreado)="onUsuarioCreado()"
+            (cancelar)="cerrarModalcrear()">
+            </app-usuario-crear>
+
+            <button type="button" (click)="cerrarModalcrear()">Cerrar</button>
+
+        </div>
+
+    </div>
+</div>
